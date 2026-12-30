@@ -1,0 +1,15 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/home/user/game/tools/shot.mjs')('playwright-core');
+const br=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+const p=await br.newPage({viewport:{width:1100,height:620}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file:///home/user/17-of-me/game/dist/index.html');await p.waitForFunction('window.__ready',{timeout:60000});await p.evaluate(()=>{__dbg.ren.__r=__dbg.ren.render;__dbg.ren.render=()=>{}});
+const sh=async n=>{await p.evaluate(()=>{__dbg.ren.render=__dbg.ren.__r;__dbg.draw();});await p.screenshot({path:`/tmp/work/kb${n}.png`});await p.evaluate(()=>{__dbg.ren.render=()=>{}});};
+const K=p.keyboard,W=t=>p.waitForTimeout(t),st=()=>p.evaluate(()=>`${S.ph} k${S.k} n${S.n} ${__dbg.P.st} P${__dbg.P.x.toFixed(1)},${__dbg.P.z.toFixed(1)} cam${S.camYaw.toFixed(2)} foc:${document.activeElement?.id} kb${__dbg.KB}`),L=async a=>console.log(a,await st());
+await L('start');for(let i=0;i<4;i++)await K.press('ArrowRight');await L('nav4');await K.press('Enter');await L('ctl enter');await K.press('ArrowLeft');await K.press('Enter');await W(300);await sh(0);await K.press('Enter');
+await K.press('ArrowRight');await K.press('ArrowRight');await K.press('ArrowRight');await L('to begin');await K.press('Enter');await W(500);await L('begin');await K.press('Enter');await W(300);await L('skip enter');
+await p.evaluate(()=>__dbg.enter(3));await W(200);await sh(1);await p.mouse.click(400,250);await W(700);await L('mouse ignored');for(let i=0;i<4;i++){await K.press('KeyJ');await W(650);}await L('J hits');
+await p.evaluate(()=>__dbg.enter(4));await p.waitForFunction('S.bt>1.12&&!S.bhit',{timeout:15000,polling:10});await K.press('KeyK');await W(250);await L('K parry');
+await p.evaluate(()=>__dbg.enter(5));await W(300);await K.down('ArrowRight');await W(700);await K.up('ArrowRight');await L('look');await K.down('KeyW');await W(500);await K.press('Space');await W(120);await L('dash');await K.up('KeyW');
+await p.evaluate(()=>__dbg.enter(7));await W(700);await K.press('KeyE');await W(400);await L('E hand');await K.down('KeyW');await W(1200);console.log('walk',await p.evaluate(()=>S.w));await K.up('KeyW');
+await p.evaluate(()=>{__dbg.enter(11)});await W(300);await K.press('Enter');await W(500);await L('hill');await sh(2);await K.press('KeyC');await W(100);await L('C');await K.press('KeyC');await W(100);await sh(3);
+await p.evaluate(()=>{__dbg.H.z=-2;__dbg.P.x=2.4;__dbg.P.z=-3;__dbg.startChoice()});await p.waitForFunction("S.c>=3",{timeout:20000});await W(900);await K.press('ArrowLeft');await L('choice');await sh(4);await K.press('Enter');await W(500);await L('chosen');await K.press('Enter');await W(1500);await L('fight');
+await br.close();
