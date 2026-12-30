@@ -1,0 +1,8 @@
+// fight stills: spawn each kind and catch its wind-up and blow
+export default async({p,shot})=>{await p.evaluate(()=>{const d=__dbg;S.man=1;d.newGame();d.step(.0166,30);S.lives.push({frames:S.frames.slice(),ev:[],dur:S.t,cr:.2});for(const a of d.en)a.vis(false);d.H.z=-2;d.P.x=2.4;d.P.z=-3;d.P.u.uBlk.value=1;d.P.u.uCr.value=.45;d.startChoice();d.step(.0166,300);S.end='let';d.startFight('raid');S.hearts=99;S.toS='bv';});
+const until=async(f,n=2500)=>p.evaluate(([f,n])=>{const g=eval(f),d=__dbg;let i=0;while(!g()&&i++<n){d.P.inv=2;d.step(.0166);}return i;},[f,n]);let i=0;
+console.log(await until("()=>__dbg.brutes[0].m&&__dbg.brutes[0].m.st==='wind'&&__dbg.brutes[0].m.t>1"));await shot('fg'+i++);console.log(await until("()=>__dbg.brutes[0].m.hit&&__dbg.brutes[0].m.t>1.42"));await shot('fg'+i++);
+await p.evaluate(()=>{const b=__dbg.brutes[0];b.m.po=0;b.m.st='stag';b.m.t=0;__dbg.step(.0166,50)});await shot('fg'+i++);
+await p.evaluate(()=>{S.toS='';for(const a of __dbg.mobs)a.m.st='dead';S.wave=3;S.wt=0;});console.log('r',await until("()=>__dbg.RIVAL.m&&Math.hypot(__dbg.RIVAL.x-__dbg.P.x,__dbg.RIVAL.z-__dbg.P.z)<5"));await shot('fg'+i++);
+console.log(await until("()=>__dbg.RIVAL.m.st==='wind'&&__dbg.RIVAL.m.hit"));await shot('fg'+i++);console.log(await until("()=>__dbg.RIVAL.m.st==='dash'&&__dbg.RIVAL.m.t>.5"));await shot('fg'+i++);console.log(await until("()=>__dbg.RIVAL.m.st==='hop'&&__dbg.RIVAL.m.t>.2"));
+await p.evaluate(()=>{const m=__dbg.RIVAL.m;m.st='quiet';m.q=1;m.t=0;m.hp=6;__dbg.step(.0166,120)});await shot('fg'+i++);await p.evaluate(()=>{const m=__dbg.RIVAL.m;m.st='down';m.q=2;m.t=0;m.hp=0;__dbg.step(.0166,130)});await shot('fg'+i++);}

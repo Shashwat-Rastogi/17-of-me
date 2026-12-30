@@ -1,0 +1,6 @@
+import fs from 'fs';export default async({p})=>{for(const f of['bot2'])await p.evaluate(fs.readFileSync(`/tmp/work/${f}.js`,'utf8'));
+console.log(await p.evaluate(()=>{const d=__dbg;S.man=1;S.seen=1;const out=[];const r=d.ren;r.info.autoReset=false;const tri={};for(const n of['hero','hero_lo','hana','human']){}
+const m=(l)=>{r.info.reset();d.draw();out.push(l+' calls '+r.info.render.calls+' tris '+(r.info.render.triangles/1e3|0)+'k');};
+const cpu=(l,n=120)=>{const o=r.render;r.render=()=>{};const t=performance.now();for(let i=0;i<n;i++)d.step(.0166);out.push(l+' cpu '+((performance.now()-t)/n).toFixed(2)+'ms');r.render=o;};
+m('title');d.newGame();d.step(.0166,60);m('life1');cpu('life1');let g=bot(.3);out.push(g);S.hearts;d.newGame();let i=0;while(S.life<8&&i++<90000)d.step(.0166);while(S.t<5||S.ph!=='duel')d.step(.0166);m('life8');cpu('life8',60);
+const big=[];d.scene.traverse(o=>{if(o.isMesh&&o.geometry){const c=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);if(c>15000)big.push((o.name||o.type+(o.isInstancedMesh?'inst':''))+' '+(c/1e3|0)+'k'+(o.castShadow?' shadow':''));}});out.push(big.join(', '));let L=0;d.scene.traverse(o=>{if(o.isLight)L++});out.push('lights '+L);return out.join('\n')}));}

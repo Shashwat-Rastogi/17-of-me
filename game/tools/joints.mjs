@@ -1,0 +1,1 @@
+import fs from 'fs';const b=fs.readFileSync(process.argv[2]);const j=JSON.parse(b.slice(20,20+b.readUInt32LE(12)));fs.writeFileSync(process.argv[3],JSON.stringify(j.skins[0].joints.map(i=>j.nodes[i].name)));

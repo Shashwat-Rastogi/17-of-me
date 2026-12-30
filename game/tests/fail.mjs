@@ -1,0 +1,3 @@
+export default async({p,shot})=>{// idle player: 17 lives fail ending then replay; then revlost
+ console.log(await p.evaluate(()=>{S.man=1;S.seen=1;__dbg.newGame();let i=0;while(S.ph!=='end'&&S.ph!=='gate'&&i++<60000)__dbg.step(.0166);return S.ph+' life '+S.life+' i'+i}));await p.evaluate(()=>__dbg.step(.0166,60));await shot('f0');
+ await p.evaluate(()=>document.querySelector('#again').click());console.log(await p.evaluate(()=>{__dbg.step(.0166,20);const a=S.ph+' '+S.life+' gh'+__dbg.gh.length;let i=0;while(S.life<4&&i++<20000)__dbg.step(.0166);S.life=4;__dbg.startRev();const seq=[];let l='';i=0;while(i++<6000&&seq.length<8){__dbg.step(.0166);if(S.ph!==l){l=S.ph;seq.push(l+'@'+S.t.toFixed(1)+'h'+S.hearts)}}return a+' | '+seq.join(' ')}));await shot('f1');}

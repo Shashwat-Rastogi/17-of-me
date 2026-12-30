@@ -1,0 +1,1 @@
+import fs from 'fs';export default async({p})=>{await p.evaluate(fs.readFileSync('/tmp/work/bot2.js','utf8'));const k=+(process.argv[3].match(/sk=([\d.]+)/)[1]);for(let i=0;i<4;i++)console.log(k,await p.evaluate(k=>{S.man=1;S.seen=1;__dbg.newGame();return bot(k)},k));}
